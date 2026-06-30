@@ -1,0 +1,225 @@
+/* ბაზისური სტილები */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* ჰედერი და ნავიგაცია */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+}
+
+.nav-menu a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.3s ease; /* Transition ეფექტი */
+}
+
+.nav-menu a:hover {
+    color: #3b82f6; /* Hover ეფექტი */
+}
+
+/* ბურგერ მენიუ */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 2px 0;
+    transition: 0.3s;
+}
+
+/* ჰერო სექცია */
+.hero-section {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-section h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.cta-btn {
+    padding: 12px 30px;
+    background-color: #fff;
+    color: #1d4ed8;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05); /* Hover ეფექტი მასშტაბირებით */
+}
+
+/* ქარდების და ბლოგის სექციები */
+.features-section, .blog-section {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.features-section h2, .blog-section h2 {
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Hover ანიმაცია ზემოთ აწევით */
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #1d4ed8;
+}
+
+/* ქუქიების ბანერი */
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2000;
+}
+
+.cookie-btn {
+    padding: 5px 15px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ფუტერი და Scroll Button */
+.footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+}
+
+.scroll-btn {
+    position: absolute;
+    right: 30px;
+    top: -20px;
+    width: 40px;
+    height: 40px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* 📱 რესპონსიული დიზაინი (Responsive Breakpoints) */
+
+/* 1024px და დაბლა */
+@media (max-width: 1024px) {
+    .header { padding: 20px 5%; }
+    .grid-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 768px და დაბლა (ტაბლეტები) */
+@media (max-width: 768px) {
+    .grid-container { grid-template-columns: 1fr; }
+    
+    .burger-menu { display: flex; } /* ჩნდება ბურგერი */
+    
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        padding: 20px;
+        box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+    }
+    
+    .nav-menu.active { display: flex; } /* აქტიური ბურგერ მენიუ */
+    .nav-menu a { margin: 10px 0; text-align: center; }
+}
+
+/* 480px და დაბლა (მობილურები) */
+@media (max-width: 480px) {
+    .hero-section h1 { font-size: 28px; }
+    .hero-section p { font-size: 15px; }
+    .features-section, .blog-section { padding: 40px 5%; }
+}
+
+/* 320px-მდე (ძალიან პატარა ეკრანები) */
+@media (max-width: 320px) {
+    .logo { font-size: 20px; }
+    .cta-btn { width: 100%; }
+    .cookie-banner { width: 90%; flex-direction: column; text-align: center; }
+}
